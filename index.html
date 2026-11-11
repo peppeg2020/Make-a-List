@@ -234,6 +234,10 @@ input::placeholder,.task-edit-input::placeholder{color:var(--text-tertiary)}
 #lists-screen .header h1{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--text-heading);font-family:var(--font-body);text-shadow:var(--title-shadow)}
 #lists-screen .header .sub{margin-top:4px;font-size:14px;color:var(--text-secondary)}
 
+/* Keep the home content taller than its viewport so every list can scroll into view. */
+#lists-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 32px;display:flex;flex-direction:column;gap:10px}
+#lists-scroll > *{flex-shrink:0}
+
 /* List cards */
 #lists-container{padding:0;}
 .list-card{
@@ -571,7 +575,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
   </div>
 
   <!-- Scrollable column: new list + cards -->
-  <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 32px;display:flex;flex-direction:column;gap:10px">
+  <div id="lists-scroll">
 
     <!-- New List button -->
     <div style="margin:0 20px">
