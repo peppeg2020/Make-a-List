@@ -503,7 +503,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
 
 /* Apple IOS Style */
 [data-theme="apple-ios"]{
-  --bg:#FFFFFF;--surface:#fff;--surface-border:#E5E5EA;
+  --bg:#F2F2F7;--surface:#fff;--surface-border:#E5E5EA;
   --surface-raised:#fff;--panel-bg:#FFFFFF;
   --text-heading:#007AFF;--text-list-name:#000;--text-primary:#000;
   --text-secondary:#6C6C70;--text-tertiary:#8E8E93;--text-task:#000;
@@ -523,12 +523,11 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
 [data-theme="apple-ios"] #detail-screen .list-hero h1{font-size:34px;color:#007AFF;letter-spacing:-1px}
 [data-theme="apple-ios"] .search-icon-btn,[data-theme="apple-ios"] .theme-picker-btn,[data-theme="apple-ios"] .more-btn{color:#000;background:transparent;border-color:transparent}
 [data-theme="apple-ios"] #new-list-btn{background:transparent;box-shadow:none;border:0;color:#007AFF;justify-content:flex-start;padding-left:4px}
-[data-theme="apple-ios"] #lists-container{border-radius:16px;overflow:hidden}
-[data-theme="apple-ios"] #lists-container .list-card{border:0;border-bottom:1px solid #E5E5EA;border-radius:0;margin-bottom:0;box-shadow:none}
+[data-theme="apple-ios"] .list-card{padding:18px 16px}
 [data-theme="apple-ios"] .list-card-icon{border-radius:50%;background:#E5F1FF!important}
 [data-theme="apple-ios"] .list-card:active{background:#E5E5EA}
-[data-theme="apple-ios"] .task-row{box-shadow:none;border-color:transparent;background:#fff}
-[data-theme="apple-ios"] #list-scroll .row-wrap + .row-wrap .task-row{border-top-color:#C7C7CC}
+[data-theme="apple-ios"] .task-row{padding:14px 12px;border-color:var(--surface-border)}
+[data-theme="apple-ios"] .task-row.is-image{padding:12px}
 [data-theme="apple-ios"] .done-row{background:#fff!important}
 [data-theme="apple-ios"] .task-edit-input.done,[data-theme="apple-ios"] .task-text.done,[data-theme="apple-ios"] .caption-input.done{color:#8E8E93}
 [data-theme="apple-ios"] .tip{color:#6C6C70}
