@@ -5,42 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Make a List"/>
+<meta name="apple-mobile-web-app-title" content="Toothbrush"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#1a1a2e"/>
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Make%20a%20List%22%2C%22short_name%22%3A%22Make%20a%20List%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a1a2e%22%2C%22theme_color%22%3A%22%231a1a2e%22%2C%22orientation%22%3A%22portrait%22%7D"/>
-<link rel="apple-touch-icon" id="apple-icon" href=""/>
-<title>Make a List</title>
-
-<script>
-// App icon
-(function(){
-  try {
-    const c=document.createElement('canvas'); c.width=180; c.height=180;
-    const x=c.getContext('2d');
-    const bg=x.createLinearGradient(0,0,180,180);
-    bg.addColorStop(0,'#1a1a2e'); bg.addColorStop(0.5,'#16213e'); bg.addColorStop(1,'#0f3460');
-    const r=36; x.beginPath();
-    x.moveTo(r,0); x.lineTo(180-r,0); x.quadraticCurveTo(180,0,180,r);
-    x.lineTo(180,180-r); x.quadraticCurveTo(180,180,180-r,180);
-    x.lineTo(r,180); x.quadraticCurveTo(0,180,0,180-r);
-    x.lineTo(0,r); x.quadraticCurveTo(0,0,r,0);
-    x.closePath(); x.fillStyle=bg; x.fill();
-    // Three list lines
-    [[38,60],[38,90],[38,120]].forEach(([y],i)=>{
-      x.beginPath(); x.moveTo(38,y); x.lineTo(142,y);
-      x.strokeStyle='rgba(255,255,255,0.85)'; x.lineWidth=10; x.lineCap='round'; x.stroke();
-      // dot
-      x.beginPath(); x.arc(28,y,6,0,Math.PI*2);
-      x.fillStyle=i===0?'#34c759':'rgba(255,255,255,0.5)'; x.fill();
-    });
-    const url=c.toDataURL('image/png');
-    document.getElementById('apple-icon').href=url;
-    const fav=document.createElement('link'); fav.rel='icon'; fav.type='image/png'; fav.href=url;
-    document.head.appendChild(fav);
-  } catch(e){}
-})();
-</script>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./toothbrush-180.png"/>
+<link rel="icon" type="image/png" href="./toothbrush-192.png"/>
+<title>Toothbrush</title>
 
 <script>(function(){var t=localStorage.getItem('app_theme');if(t&&t!=='classic')document.documentElement.dataset.theme=t;})()</script>
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -562,7 +533,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
   </div>
 
   <div class="list-hero">
-    <h1>Make a List</h1>
+    <h1>Toothbrush</h1>
   </div>
 
   <!-- Collapsible search bar -->
