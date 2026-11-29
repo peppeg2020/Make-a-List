@@ -518,6 +518,13 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
 ═══════════════════════════════════════ -->
 <div class="screen" id="lists-screen">
   <div class="navbar">
+    <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Toothbrush" style="flex:none">
+      <g transform="rotate(-35 16 16)">
+        <path d="M3 19h11" stroke="#20375d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M13 19h4l3-1h9" fill="none" stroke="#42669c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M21 16.5v-4m2.5 4v-4.5m2.5 4.5v-4m2.5 4v-4.5" stroke="#78aaff" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
       <button class="search-icon-btn" id="lists-search-toggle-btn" onclick="toggleListsSearch()" aria-label="Search">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -530,10 +537,6 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
         <span id="dbx-home-label">☁️ Backup</span>
       </button>
     </div>
-  </div>
-
-  <div class="list-hero">
-    <h1>Toothbrush</h1>
   </div>
 
   <!-- Collapsible search bar -->
