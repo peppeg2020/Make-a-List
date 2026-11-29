@@ -2836,7 +2836,7 @@ function startDropboxOAuth() {
   const finish = (fn) => { if (settled) return; settled = true; cleanup(); fn(); };
 
   const onMessage = (ev) => {
-    if (ev.origin !== window.location.origin) return;
+    if (ev.origin !== window.location.origin || ev.source !== popup) return;
     const d = ev.data;
     if (!d || (d.type !== 'dbx_oauth_tokens' && d.type !== 'dbx_oauth_error')) return;
     if (d.type === 'dbx_oauth_tokens') {
@@ -2881,7 +2881,7 @@ function startDropboxOAuth() {
     try {
       const verifier = _pkceRandStr(64);
       const challenge = await _pkceChallenge(verifier);
-      sessionStorage.setItem('dbx_pkce_verifier', verifier);
+      popup.sessionStorage.setItem('dbx_pkce_verifier', verifier);
       const redirect = encodeURIComponent(_appBaseUrl());
       popup.location.href = `https://www.dropbox.com/oauth2/authorize?client_id=${DROPBOX_APP_KEY}&response_type=code&code_challenge=${encodeURIComponent(challenge)}&code_challenge_method=S256&token_access_type=offline&redirect_uri=${redirect}`;
     } catch(e) {
