@@ -1,0 +1,212 @@
+/* The two small illustrations are taken from the selected comic mockup. */
+[data-theme="toothbrush"] {
+  color-scheme: light;
+  --ink: #171410;
+  --paper: #fcf6ec;
+  --lime: #e0f536;
+  --orchid: #b755d2;
+  --bg: var(--paper);
+  --surface: #fffaf1;
+  --surface-border: var(--ink);
+  --surface-raised: var(--surface);
+  --panel-bg: var(--paper);
+  --text-heading: var(--ink);
+  --text-list-name: var(--ink);
+  --text-primary: var(--ink);
+  --text-secondary: #524940;
+  --text-tertiary: #685c52;
+  --text-task: var(--ink);
+  --text-caption: var(--text-secondary);
+  --text-section: var(--ink);
+  --accent: #74318b;
+  --accent-gradient: var(--lime);
+  --accent-dim: #efdcf3;
+  --accent-border: var(--ink);
+  --accent-shadow: transparent;
+  --accent-text: var(--accent);
+  --back-btn-color: var(--ink);
+  --pill-bg: var(--surface);
+  --pill-border: var(--ink);
+  --delete: #ad3529;
+  --divider: #cfbfb0;
+  --overlay: rgb(28 20 14 / 45%);
+  --drop-line: var(--orchid);
+  --mark-bg: var(--lime);
+  --connected-bg: #e7efc4;
+  --connected-border: #788238;
+  --connected-text: #36421b;
+  --error-bg: #ffe9de;
+  --error-border: #bd6549;
+  --error-text: #8a301f;
+  --warn-bg: #fff1bf;
+  --warn-border: #a9812c;
+  --warn-text: #694c0d;
+  --font-body: Georgia, 'Times New Roman', serif;
+}
+
+.comic-camera { display: none; }
+#theme-overlay > div { max-height: 100%; overflow-y: auto; }
+
+[data-theme="toothbrush"] .screen { isolation: isolate; }
+[data-theme="toothbrush"] .screen::before,
+[data-theme="toothbrush"] #detail-screen .list-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--orchid) 0 1.6px, transparent 2px) 0 0 / 8px 8px;
+  -webkit-mask-image: linear-gradient(145deg, transparent 45%, #000 95%);
+  mask-image: linear-gradient(145deg, transparent 45%, #000 95%);
+}
+[data-theme="toothbrush"] .screen::before { z-index: -1; width: 130px; height: 98px; }
+
+[data-theme="toothbrush"] .navbar :is(.more-btn, .search-icon-btn, .theme-picker-btn) {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+}
+[data-theme="toothbrush"] .navbar :is(.back-btn, .dbx-nav-btn) { font-family: var(--font-body); font-weight: bold; }
+[data-theme="toothbrush"] .navbar .active { background: var(--accent-dim); }
+[data-theme="toothbrush"] .theme-picker-btn svg circle { fill: var(--orchid); }
+[data-theme="toothbrush"] .theme-picker-btn svg circle:last-child { fill: var(--lime); }
+
+[data-theme="toothbrush"] #detail-screen .list-hero,
+[data-theme="toothbrush"] #new-list-btn {
+  position: relative;
+  margin: 62px 12px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 12px 15px 7px 8px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--paper);
+  color: var(--paper);
+}
+[data-theme="toothbrush"] #detail-screen .list-hero { padding: 10px 16px 12px; }
+[data-theme="toothbrush"] #detail-screen .list-hero::before,
+[data-theme="toothbrush"] #new-list-btn::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% - 5px);
+  width: 100px;
+  aspect-ratio: 274 / 186;
+  background: url("./toothbrush-mascot.jpg") center / contain no-repeat;
+  clip-path: polygon(0 60%, 15% 59%, 15% 6%, 85% 0, 98% 26%, 99% 53%, 79% 59%, 80% 94%, 76% 96%, 62% 96%, 61% 91%, 26% 91%, 23% 99%, 9% 99%, 8% 94%, 0 94%);
+  pointer-events: none;
+}
+[data-theme="toothbrush"] #detail-screen .list-hero::after {
+  width: 36%;
+  height: 100%;
+  right: 3px;
+  bottom: 3px;
+  border-radius: inherit;
+}
+[data-theme="toothbrush"] #hero-icon { display: none; }
+[data-theme="toothbrush"] #detail-screen .list-hero :is(h1, .sub) {
+  position: relative;
+  z-index: 1;
+  color: var(--paper);
+  text-shadow: 0 1px 3px var(--ink), 1px 0 3px var(--ink);
+}
+[data-theme="toothbrush"] #hero-title {
+  font-size: 32px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  max-height: 2.2em;
+  overflow-y: auto;
+}
+[data-theme="toothbrush"] #new-list-btn { margin: 62px 0 0; font: bold 19px var(--font-body); }
+[data-theme="toothbrush"] #new-list-btn svg {
+  padding: 3px;
+  box-sizing: content-box;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 50%;
+}
+
+[data-theme="toothbrush"] .item-composer {
+  margin: 0 12px 6px;
+  padding: 0 4px 0 10px !important;
+  gap: 2px !important;
+  border: 2px solid var(--ink);
+  border-radius: 12px 10px 12px 9px;
+  background: var(--surface);
+}
+[data-theme="toothbrush"] .add-item-input { padding: 10px 4px; border: none; background: none; font-size: 16px; }
+[data-theme="toothbrush"] .add-item-btn {
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 27px;
+  background: radial-gradient(circle, var(--lime) 0 13px, var(--ink) 14px 15.5px, transparent 16px);
+}
+[data-theme="toothbrush"] .add-photo-btn { background: none !important; border: none !important; color: var(--ink); }
+[data-theme="toothbrush"] .add-photo-btn span { display: none; }
+[data-theme="toothbrush"] .comic-camera { display: block; }
+[data-theme="toothbrush"] #list-scroll { padding-inline: 12px; }
+[data-theme="toothbrush"] :is(.row-wrap, .lc-wrap) { border-radius: 11px; }
+[data-theme="toothbrush"] :is(.task-row, .list-card) {
+  border: 1.8px solid var(--ink);
+  border-radius: 12px 10px 12px 9px;
+  box-shadow: none;
+}
+[data-theme="toothbrush"] .task-row { min-height: 46px; padding: 0 10px; gap: 8px; }
+[data-theme="toothbrush"] .task-row.is-image { padding-block: 8px; }
+[data-theme="toothbrush"] .task-row.is-image .check-btn { margin-top: 5px; }
+[data-theme="toothbrush"] .task-editor::before,
+[data-theme="toothbrush"] .task-edit-input { font-weight: bold; font-size: 18px; }
+[data-theme="toothbrush"] .drag-handle line { stroke: var(--text-secondary); }
+[data-theme="toothbrush"] .item-more-btn { color: var(--ink); align-self: center; }
+[data-theme="toothbrush"] .check-btn circle { stroke: var(--ink); stroke-width: 1.8px; }
+[data-theme="toothbrush"] .done-row .check-btn circle { fill: var(--lime); }
+[data-theme="toothbrush"] .done-row .check-btn path { stroke: var(--ink); }
+[data-theme="toothbrush"] .done-row { opacity: 1; background: var(--surface) !important; }
+[data-theme="toothbrush"] .done-row :is(.task-edit-input, .caption-input) {
+  color: var(--ink);
+  text-decoration-color: var(--orchid);
+  text-decoration-thickness: 2px;
+}
+[data-theme="toothbrush"] .section-label {
+  display: table;
+  margin: 15px 0 8px;
+  padding: 1px 12px 3px 7px;
+  color: var(--ink);
+  background: var(--lime);
+  clip-path: polygon(3% 8%, 97% 0, 94% 22%, 100% 19%, 96% 46%, 99% 51%, 94% 81%, 96% 90%, 0 100%, 3% 69%, 0 70%, 3% 39%, 0 40%);
+  font: bold italic 21px/1.2 var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-theme="toothbrush"] .section-label::before,
+[data-theme="toothbrush"] .section-label::after { content: none; }
+/* Decorate the first completed text card, leaving its editor and menu available. */
+[data-theme="toothbrush"] .section-label + .row-wrap .done-row:not(.is-image) .task-content {
+  display: flex;
+  align-items: center;
+}
+[data-theme="toothbrush"] .section-label + .row-wrap .done-row:not(.is-image) .task-editor { min-width: 0; flex: 1; }
+[data-theme="toothbrush"] .section-label + .row-wrap .done-row:not(.is-image) .task-content::after {
+  content: "";
+  width: 52px;
+  flex: none;
+  aspect-ratio: 191 / 169;
+  background: url("./toothbrush-scrub.jpg") center / contain no-repeat;
+  clip-path: polygon(0 41%, 12% 35%, 12% 8%, 46% 8%, 55% 3%, 68% 0, 78% 3%, 83% 7%, 96% 9%, 91% 46%, 70% 50%, 70% 73%, 100% 92%, 99% 100%, 3% 100%, 2% 65%, 0 64%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+[data-theme="toothbrush"] :is(.modal-create-btn, .primary-btn) { border: 1.5px solid var(--ink); color: var(--ink); }
+[data-theme="toothbrush"] :is(.tip, .dbx-desc, .dbx-step-text, .dbx-path-note, .dbx-path-note code, .dbx-notice.warning .nbody) { color: var(--text-secondary); }
+[data-theme="toothbrush"] :is(.dbx-step-text a, .dbx-step-num, .dbx-notice.info) { color: var(--accent); }
+[data-theme="toothbrush"] .dbx-notice.warning .ntitle { color: var(--warn-text); }
+[data-theme="toothbrush"] .dbx-notice.success { color: var(--connected-text); }
+[data-theme="toothbrush"] :is(.dbx-notice.error, .disconnect-btn) { color: var(--error-text); }
+[data-theme="toothbrush"] :is(.modal-handle, .dbx-handle) { background: var(--divider); }
+[data-theme="toothbrush"] #new-list-sheet div[style*="color:rgba(255"] { color: var(--text-secondary) !important; }
+@media (max-height: 550px) {
+  [data-theme="toothbrush"] #detail-screen .list-hero,
+  [data-theme="toothbrush"] #new-list-btn { margin-top: 2px; }
+  [data-theme="toothbrush"] #detail-screen .list-hero::before,
+  [data-theme="toothbrush"] #new-list-btn::before { display: none; }
+}

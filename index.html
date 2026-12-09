@@ -510,6 +510,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
 [data-theme="apple-ios"] #new-list-sheet div[style*="color:rgba(255"]{color:#6C6C70!important}
 [data-theme="apple-ios"] .sheet-cancel{color:#007AFF}
 </style>
+<link rel="stylesheet" href="./toothbrush-theme.css"/>
 </head>
 <body>
 
@@ -660,14 +661,14 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
   </div>
 
   <!-- Add item row -->
-  <div style="display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;margin-bottom:8px">
+  <div class="item-composer" style="display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;margin-bottom:8px">
     <input type="text" id="task-input" placeholder="Add a new item…"
       enterkeyhint="done"
       onpaste="pasteTextTasks(event)"
       onkeydown="if(event.key==='Enter'){event.preventDefault();addTextTask();}"
       class="add-item-input"/>
-    <button onclick="addTextTask()" class="add-item-btn">+</button>
-    <button onclick="document.getElementById('file-input').click()" title="Add photo" style="flex-shrink:0;width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;background:var(--pill-bg);border:1.5px solid var(--pill-border);display:flex;align-items:center;justify-content:center;font-size:24px;">📷</button>
+    <button onclick="addTextTask()" class="add-item-btn" aria-label="Add item">+</button>
+    <button onclick="document.getElementById('file-input').click()" title="Add photo" aria-label="Add photo" class="add-photo-btn" style="flex-shrink:0;width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;background:var(--pill-bg);border:1.5px solid var(--pill-border);display:flex;align-items:center;justify-content:center;font-size:24px;"><span aria-hidden="true">📷</span><svg class="comic-camera" hidden aria-hidden="true" width="32" height="28" viewBox="0 0 32 28"><path d="M4 7h5l2-4h10l2 4h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#c575de" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="15" r="5" fill="currentColor" stroke="#fff7eb" stroke-width="2"/></svg></button>
     <input type="file" id="file-input" accept="image/*" multiple style="display:none" onchange="addImageTask(this)"/>
   </div>
 
@@ -815,6 +816,10 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
       <button onclick="applyTheme('apple-ios')" class="theme-row" id="theme-row-apple-ios">
         <span>☑️ Classic</span>
         <span class="theme-check" id="theme-check-apple-ios" style="display:none">✓</span>
+      </button>
+      <button onclick="applyTheme('toothbrush')" class="theme-row" id="theme-row-toothbrush">
+        <span>🪥 Toothbrush</span>
+        <span class="theme-check" id="theme-check-toothbrush" style="display:none">✓</span>
       </button>
     </div>
     <button onclick="closeThemePicker()" class="sheet-cancel">Done</button>
@@ -3152,7 +3157,7 @@ function renderDbxPanel(){
 // ══════════════════════════════════════════
 //  THEME
 // ══════════════════════════════════════════
-const THEMES = ['classic', 'retro', 'notepad', 'apple-ios'];
+const THEMES = ['classic', 'retro', 'notepad', 'apple-ios', 'toothbrush'];
 let currentTheme = localStorage.getItem('app_theme') || 'classic';
 
 function applyTheme(id) {
