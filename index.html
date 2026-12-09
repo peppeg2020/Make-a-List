@@ -663,6 +663,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
   <div style="display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;margin-bottom:8px">
     <input type="text" id="task-input" placeholder="Add a new item…"
       enterkeyhint="done"
+      onpaste="pasteTextTasks(event)"
       onkeydown="if(event.key==='Enter'){event.preventDefault();addTextTask();}"
       class="add-item-input"/>
     <button onclick="addTextTask()" class="add-item-btn">+</button>
@@ -2042,13 +2043,24 @@ function haptic(style) {
 }
 
 // ── Item operations ───────────────────────────────────────────────────────────
-function addTextTask(){
+function pasteTextTasks(event){
+  const text = event.clipboardData?.getData('text/plain');
+  if (!text || !/[\r\n]/.test(text) || !activeList()) return;
   const inp = document.getElementById('task-input');
-  const text = inp.value.trim(); if(!text) return;
+  // Keep normal paste replacement behavior when the field already has text.
+  const value = inp.value.slice(0, inp.selectionStart) + text + inp.value.slice(inp.selectionEnd);
+  event.preventDefault();
+  addTextTask(value);
+}
+function addTextTask(value = document.getElementById('task-input').value){
+  const inp = document.getElementById('task-input');
+  const texts = value.split(/\r\n|[\r\n]/).map(text => text.trim()).filter(Boolean);
+  if (!texts.length) return;
   const list = activeList(); if(!list) return;
   inp.value = '';
   const now = Date.now();
-  list.items.unshift({id:nextItemId++, text, done:false, image:null, createdAt:now, updatedAt:now});
+  const items = texts.map(text => ({id:nextItemId++, text, done:false, image:null, createdAt:now, updatedAt:now}));
+  list.items = items.concat(list.items);
   haptic('light');
   save();
   renderDetailScreen();
