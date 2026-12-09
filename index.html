@@ -2126,8 +2126,13 @@ function addTextTask(value = document.getElementById('task-input').value){
   list.items = items.concat(list.items);
   haptic('light');
   save();
-  renderDetailScreen();
-  inp.focus();
+  if (texts[0].toLowerCase().includes(search.trim().toLowerCase())) {
+    renderDetailScreen();
+  } else {
+    clearSearch();
+  }
+  inp.focus({preventScroll:true});
+  document.getElementById('list-scroll').scrollTop = 0;
 }
 
 function onSearch(inp){
