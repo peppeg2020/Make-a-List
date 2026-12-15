@@ -297,21 +297,42 @@ input::placeholder,.task-edit-input::placeholder{color:var(--text-tertiary)}
 .navbar{position:relative;display:flex;align-items:center;padding:12px 16px 8px;flex-shrink:0}
 .back-btn{background:none;border:none;color:var(--back-btn-color);font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:4px;padding:6px 8px;margin-left:-8px;border-radius:10px;white-space:nowrap;flex-shrink:0}
 .back-btn svg{flex-shrink:0}
-.toolbar-actions{margin-left:auto;min-width:0;display:flex;align-items:center;gap:8px}
+.toolbar-actions{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;--tool-width:40px}
 .navbar-title{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;pointer-events:none}
-.dbx-nav-btn{background:var(--pill-bg);border:1.5px solid var(--pill-border);border-radius:10px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--text-secondary);font-size:11px;font-weight:600;transition:background 0.2s;min-width:0;white-space:normal;text-align:center}
-.backup-cloud{font-size:16px;line-height:1}
+.dbx-nav-btn{
+  flex:none;width:168px;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0;border:1.5px solid var(--pill-border);border-radius:10px;background:var(--pill-bg);
+  font-size:12px;font-weight:600;white-space:nowrap;color:var(--text-secondary);
+  cursor:pointer;transition:background .2s;-webkit-text-size-adjust:100%;
+}
+[data-theme="toothbrush"] .dbx-nav-btn[data-status="idle"]{border-color:#524940}
+.dbx-nav-btn[data-status="waiting"]{color:#4b5160;background:#eef1f6;border-color:#909baf}
 .dbx-nav-btn.connected{background:var(--connected-bg);border-color:var(--connected-border);color:var(--connected-text)}
 .dbx-nav-btn.error{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}
 .dbx-nav-btn.warn{background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)}
-.dbx-nav-btn.warn.error{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}
+.toolbar-actions .dbx-nav-btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes backup-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:no-preference){.dbx-nav-btn.warn svg{animation:backup-spin 1s linear infinite}}
 
 :where(.toolbar-actions) :is(.search-icon-btn,.theme-picker-btn,.more-btn){
-  flex:0 0 40px;height:34px;display:grid;place-items:center;padding:0;
+  flex:none;width:var(--tool-width);height:34px;display:grid;place-items:center;padding:0;
   border:1.5px solid var(--pill-border);border-radius:10px;background:var(--pill-bg);
   color:var(--text-primary);cursor:pointer;transition:background 0.2s;
 }
 .toolbar-actions svg{width:20px;height:20px}
+/* Keep both toolbars on one line, including the wider Lists back button. */
+@media (max-width:420px){
+  :is(#lists-screen,#detail-screen) .navbar{padding-inline:10px}
+  .toolbar-actions{--tool-width:30px;gap:4px}
+  #detail-screen .back-btn{font-size:14px;padding-right:0}
+}
+@media (max-width:354px){
+  :is(#lists-screen,#detail-screen) .navbar{padding-inline:6px}
+  .toolbar-actions{--tool-width:24px;gap:2px}
+  .toolbar-actions>button:not(.dbx-nav-btn) svg{width:18px;height:18px}
+  .dbx-nav-btn{width:145px;font-size:10.5px;gap:3px}
+}
+@media (max-width:302px){#detail-screen .back-btn{font-size:0;gap:0}}
 .theme-picker-btn svg path{stroke-width:1.6}
 .search-icon-btn.active{background:var(--accent-dim);border-color:var(--accent-border)}
 .search-collapsible{max-height:0;overflow:hidden;opacity:0;transition:max-height 0.25s ease,opacity 0.18s ease;flex-shrink:0}
@@ -543,7 +564,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="10" r="2.1"/><circle cx="10" cy="10" r="2.1"/><circle cx="17" cy="10" r="2.1"/></svg>
       </button>
       <button class="dbx-nav-btn" id="dbx-open-btn-home" onclick="handleBackupPillClick()">
-        <span class="backup-cloud" aria-hidden="true">☁️</span><span id="dbx-home-label">Backup</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"></svg><span id="dbx-home-label" aria-live="polite">Backup</span>
       </button>
     </div>
   </div>
@@ -633,7 +654,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
 ═══════════════════════════════════════ -->
 <div class="screen hidden" id="detail-screen">
   <div class="navbar">
-    <button class="back-btn" onclick="goBack()">
+    <button class="back-btn" onclick="goBack()" aria-label="Lists">
       <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Lists
     </button>
@@ -648,7 +669,7 @@ mark{background:var(--mark-bg);color:var(--text-primary);border-radius:3px;paddi
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="3" cy="10" r="2.1"/><circle cx="10" cy="10" r="2.1"/><circle cx="17" cy="10" r="2.1"/></svg>
       </button>
       <button class="dbx-nav-btn" id="dbx-open-btn" onclick="handleBackupPillClick()">
-        <span class="backup-cloud" aria-hidden="true">☁️</span><span id="dbx-btn-label">Backup</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"></svg><span id="dbx-btn-label" aria-live="polite">Backup</span>
       </button>
     </div>
   </div>
@@ -1109,50 +1130,53 @@ function updateBackupTimestamp() {
   updateBackupButtonLabel();
 }
 
-function updateBackupButtonLabel() {
-  const lbl = document.getElementById('dbx-btn-label');
-  const homeLbl = document.getElementById('dbx-home-label');
-  const btn = document.getElementById('dbx-open-btn');
-  const homeBtn = document.getElementById('dbx-open-btn-home');
-  const connected = dbxToken || gdriveToken;
-  const isSaving = autoBackupInFlight
-                || dbxStatus === 'saving'
-                || gdriveStatus === 'saving'
-                || gdriveStatus === 'reconnecting';
-  const isFailed = !isSaving && (!!backupError || gdriveNeedsReconnect);
-  const isRested = !isSaving && !isFailed && !backupIsPending() && connected && lastBackupTime;
-  let text;
-  if (isSaving) {
-    text = '⟳ saving…';
-  } else if (gdriveNeedsReconnect) {
-    text = 'Reconnect Google Drive';
-  } else if (backupIsPending() && !backupError) {
-    text = 'Waiting to back up';
-  } else if (isFailed) {
-    text = '✕ not backed up · tap to retry';
-  } else if (isRested) {
+const backupIcons = {
+  idle: '<path d="M6 18a5 5 0 0 1-1-10A7 7 0 0 1 18 9a4.5 4.5 0 1 1 0 9Z"/>',
+  waiting: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  saving: '<circle cx="12" cy="12" r="9" opacity=".22"/><path d="M12 3a9 9 0 0 1 9 9" stroke-width="3"/>',
+  saved: '<path d="m4 12 5 5L20 6" stroke-width="3"/>',
+  failed: '<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',
+  reconnect: '<path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m2 5 6-6"/>'
+};
+
+function backupIndicator() {
+  if (autoBackupInFlight || dbxStatus === 'saving' || gdriveStatus === 'saving' || gdriveStatus === 'reconnecting') {
+    return ['saving','Backing up…'];
+  }
+  if (gdriveNeedsReconnect) return ['reconnect','Reconnect Drive'];
+  if (backupError) return ['failed','Failed · Tap to retry'];
+  if (backupIsPending()) return ['waiting','Waiting to back up'];
+  if ((dbxToken || gdriveToken) && lastBackupTime) {
     const d = new Date(lastBackupTime);
     const now = new Date();
     const diffMin = Math.round((now - d) / 60000);
     let timeStr;
-    if (diffMin < 1) timeStr = 'just now';
+    if (diffMin < 1) timeStr = 'Just now';
     else if (diffMin < 60) timeStr = diffMin + 'm ago';
     else if (diffMin < 1440) timeStr = Math.round(diffMin/60) + 'h ago';
     else timeStr = d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
-    text = '✓ backed up · ' + timeStr;
-  } else {
-    text = 'Backup';
+    return ['saved','Backed up · ' + timeStr];
   }
-  if (lbl) lbl.textContent = text;
-  if (homeLbl) homeLbl.textContent = text;
-  const apply = (b) => {
-    if (!b) return;
-    b.querySelector('.backup-cloud').hidden = text !== 'Backup';
-    b.classList.toggle('error', isFailed);
-    b.classList.toggle('warn', isSaving);
-    b.classList.toggle('connected', isRested);
-  };
-  apply(btn); apply(homeBtn);
+  return ['idle','Backup'];
+}
+
+let backupLabelTimer;
+function updateBackupButtonLabel() {
+  const [status,text] = backupIndicator();
+  for (const button of document.querySelectorAll('.dbx-nav-btn')) {
+    if (button.dataset.status !== status) {
+      button.dataset.status = status;
+      button.querySelector('svg').innerHTML = backupIcons[status];
+      button.classList.toggle('error', status === 'failed' || status === 'reconnect');
+      button.classList.toggle('warn', status === 'saving');
+      button.classList.toggle('connected', status === 'saved');
+    }
+    const label = button.querySelector('span');
+    if (label.textContent !== text) label.textContent = text;
+  }
+  // Refresh the relative time without scheduling another upload.
+  clearTimeout(backupLabelTimer);
+  if (status === 'saved') backupLabelTimer = setTimeout(updateBackupButtonLabel,60000);
 }
 
 let autoBackupTimer = null;
@@ -2793,6 +2817,7 @@ async function gdriveUploadText(token, filename, text) {
 
 async function handleGDriveSave() {
   gdriveStatus = 'saving'; gdriveMessage = 'Saving to Google Drive…'; renderDbxPanel();
+  updateBackupButtonLabel();
   const doSave = async () => {
     await gdriveUpload(gdriveToken, createBackupSnapshot());
     await uploadReadableExports('drive', (name, text) => gdriveUploadText(gdriveToken, name, text));
@@ -2806,8 +2831,8 @@ async function handleGDriveSave() {
     setTimeout(() => { gdriveStatus = null; gdriveMessage = ''; renderDbxPanel(); }, 3000);
   } catch(e) {
     backupError = e.message || 'Backup failed';
-    updateBackupButtonLabel();
     gdriveStatus = 'error';
+    updateBackupButtonLabel();
     gdriveMessage = /reconnect/i.test(e.message) ? e.message : 'Error: ' + e.message;
   }
   renderDbxPanel();
@@ -3042,6 +3067,7 @@ async function _ensureDropboxToken() {
 }
 async function handleBackup(){
   dbxStatus='saving';dbxMessage='Saving to Dropbox…';renderDbxPanel();
+  updateBackupButtonLabel();
   try{
     await _ensureDropboxToken();
     // 1. Save machine-readable restore file
@@ -3054,8 +3080,8 @@ async function handleBackup(){
     setTimeout(()=>{dbxStatus=null;dbxMessage='';renderDbxPanel();},3000);
   }catch(err){
     backupError = err.message || 'Backup failed';
-    updateBackupButtonLabel();
     dbxStatus='error';
+    updateBackupButtonLabel();
     dbxMessage=/reconnect/i.test(err.message) ? err.message : 'Error: '+err.message;
   }
   renderDbxPanel();
@@ -3097,11 +3123,6 @@ function handleDisconnect(){
   renderDbxPanel();
 }
 function updateDbxButtons() {
-  const btn = document.getElementById('dbx-open-btn');
-  const homeBtn = document.getElementById('dbx-open-btn-home');
-  const connected = dbxToken || gdriveToken;
-  if (btn) btn.classList.toggle('connected', !!connected);
-  if (homeBtn) homeBtn.classList.toggle('connected', !!connected);
   updateBackupButtonLabel();
 }
 function closeDbxPanel(){document.getElementById('dbx-overlay').classList.remove('open');}
