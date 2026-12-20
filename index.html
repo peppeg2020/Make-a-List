@@ -409,17 +409,11 @@ input::placeholder,.task-edit-input::placeholder{color:var(--text-tertiary)}
 #item-actions-overlay .sheet-row svg{width:22px;height:22px;color:var(--accent);flex-shrink:0}
 .task-text{font-size:16px;color:var(--text-task);letter-spacing:-0.1px}
 .task-text.done{color:rgba(255,255,255,0.35);text-decoration:line-through}
-.task-editor{position:relative}
-.task-editor::before,.task-edit-input{
+.task-edit-input{
   font:16px/1.25 var(--font-body);letter-spacing:-0.1px;
   white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.task-editor::before{
-  /* Mirror the text to size the row, including an empty final line. */
-  content:attr(data-text) " ";display:block;visibility:hidden;
-}
-.task-edit-input{
-  position:absolute;inset:0;display:block;width:100%;height:100%;
+  display:block;width:100%;min-height:1.25em;field-sizing:content;
+  -webkit-appearance:none;appearance:none;
   background:transparent;border:none;outline:none;resize:none;overflow:hidden;
   color:var(--text-task);padding:0;margin:0;caret-color:var(--accent);
 }
@@ -2004,6 +1998,26 @@ function confirmDeleteList(){
 // ══════════════════════════════════════════
 //  DETAIL SCREEN
 // ══════════════════════════════════════════
+// Older browsers need the actual textarea's wrapped height. Keep the previous
+// space while measuring so editing near the end of a list doesn't move it.
+const nativeTaskSizing = window.CSS?.supports('field-sizing', 'content');
+function fitTaskEditors(fields){
+  if(nativeTaskSizing || !fields.length) return;
+  fields.forEach(field => {
+    field.parentElement.style.minHeight = field.style.height;
+    field.style.height = 'auto';
+  });
+  const heights = Array.from(fields, field => field.scrollHeight);
+  fields.forEach((field, i) => {
+    field.style.height = heights[i] + 'px';
+    field.parentElement.style.minHeight = '';
+    field.scrollTop = 0;
+  });
+}
+if(!nativeTaskSizing) window.addEventListener('resize', () => {
+  if(activeList()) fitTaskEditors(document.querySelectorAll('#list-scroll .task-edit-input'));
+});
+
 function renderDetailScreen(){
   const list = activeList(); if(!list) return;
   document.getElementById('hero-icon').textContent = list.icon;
@@ -2046,10 +2060,12 @@ function renderDetailScreen(){
       if(item){ item.text=e.target.value; item.updatedAt=Date.now(); save(); }
     });
   });
-  // Attach text editors and keep the sizing mirror in sync.
-  scroll.querySelectorAll('.task-edit-input').forEach(el=>{
+  // Size saved items immediately, even if they are never focused or edited.
+  const editors = scroll.querySelectorAll('.task-edit-input');
+  fitTaskEditors(editors);
+  editors.forEach(el=>{
     el.addEventListener('input', ()=>{
-      el.parentElement.dataset.text = el.value;
+      fitTaskEditors([el]);
       const item = activeList().items.find(i=>i.id===parseInt(el.dataset.id));
       if(item){ item.text=el.value; item.updatedAt=Date.now(); save(); }
     });
@@ -2113,7 +2129,7 @@ function renderItemHTML(item, index, q){
     <input class="caption-input${item.done?' done':''}" data-id="${item.id}" value="${esc(item.text||'')}" placeholder="Add a caption…"/>`;
   } else {
     const text = esc(item.text || '');
-    content=`<div class="task-editor" data-text="${text}"><textarea class="task-edit-input${item.done?' done':''}" data-id="${item.id}"
+    content=`<div class="task-editor"><textarea class="task-edit-input${item.done?' done':''}" data-id="${item.id}"
       rows="1" placeholder="Item…" ${item.done ? 'readonly' : ''}>
 ${text}</textarea></div>`;
   }
